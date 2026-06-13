@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Movie Ticket Booking</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#ffe4e6;
+    margin:0;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.main-card{
+    width:90%;
+    max-width:900px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+
+h1{
+    margin-bottom:10px;
+}
+
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    margin-top:10px;
+}
+
+.movie-card{
+    width:160px;
+    padding:15px;
+    background:#f9f9f9;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+    text-align:center;
+}
+
+.movie-card:hover{
+    transform:scale(1.1);
+    background:#333;
+    color:white;
+
+}
+
+
+.showtime-container{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:10px;
+}
+
+.time-btn{
+    padding:10px 15px;
+    border:2px solid #333;
+    background:white;
+    cursor:pointer;
+    border-radius:8px;
+    transition:0.3s;
+
+}
+
+.time-btn:hover{
+    background:#333;
+    color:white;
+    transform:scale(1.1);
+}
+
+.seat-container{
+    display:grid;
+    grid-template-columns:repeat(5, 50px);
+    gap:10px;
+    justify-content:center;
+    margin-top:10px;
+}
+
+.seat{
+    width:50px;
+    height:50px;
+    background:#ddd;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:12px;
+}
+
+.seat:hover{
+    background:#4caf50;
+    color:white;
+}
+
+.seat.selected{
+    background:#ff5722;
+    color:white;
+}
+
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+.btn:hover{
+    background:#e63950;
+
+}
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    width:300px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.popup h2{
+    color:green;
+}
+
+.close-btn{
+    margin-top:15px;
+    padding:8px 15px;
+    border:none;
+    background:black;
+    color:white;
+    text-align:center;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.close-btn:hover{
+    background:#333;
+}
+h2{
+    text-align:center;
+    font-family:Centaur;
+}
+h1{
+    text-align:center;
+    text-decoration: underline;
+    font-family:Stencil;
+}
+.main-card{
+    width:90%;
+    max-width:900px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.main-card:hover{
+    transform: translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+
+    display:block;
+    margin-left:auto;
+    margin-right:auto;   
+    transition:0.3;
+}
+h3{
+    font-family:Bradley Hand ITC;
+}
+</style>
+</head>
+
+<body>
+<div class="main-card">
+
+<h1>Movie Ticket Booking Website</h1>
+
+<h2>Select Movie</h2>
+<div class="card-container">
+
+    <div class="movie-card" onclick="selectMovie('Cindrella')">
+        <h3>Cindrella👠</h3>
+        <p>₹280</p>
+    </div>
+
+    <div class="movie-card" onclick="selectMovie('Frozen 2')">
+        <h3>Frozen 2❄️</h3>
+        <p>₹350</p>
+    </div>
+
+    <div class="movie-card" onclick="selectMovie('Annabelle')">
+        <h3>Annabelle🪆</h3>
+        <p>₹400</p>
+    </div>
+
+    <div class="movie-card" onclick="selectMovie('The Conjuring')">
+        <h3>The Conjuring🩻</h3>
+        <p>₹450</p>
+    </div>
+     <div class="movie-card" onclick="selectMovie('The Nun')">
+        <h3>The Nun👻</h3>
+        <p>₹300</p>
+    </div>
+    <div class="movie-card" onclick="selectMovie('Crew')">
+        <h3>Crew🛩️</h3>
+        <p>₹200</p>
+    </div>
+    <div class="movie-card" onclick="selectMovie('Tumbbad')">
+        <h3>Tumbbad👻</h3>
+        <p>₹350</p>
+    </div>
+
+<div class="movie-card" onclick="selectMovie('Barbie')">
+        <h3>Barbie🪆</h3>
+        <p>₹480</p>
+    </div>
+</div>
+
+<h2>Select Show Time</h2>
+<div class="showtime-container">
+    <button class="time-btn" onclick="selectTime('10:00 AM')">10:00 AM</button>
+    <button class="time-btn" onclick="selectTime('01:00 PM')">01:00 PM</button>
+    <button class="time-btn" onclick="selectTime('04:00 PM')">04:00 PM</button>
+    <button class="time-btn" onclick="selectTime('07:00 PM')">07:00 PM</button>
+</div>
+
+<h2>Select Seats</h2>
+<div class="seat-container">
+    <div class="seat">A1</div><div class="seat">A2</div><div class="seat">A3</div><div class="seat">A4</div><div class="seat">A5</div>
+    <div class="seat">B1</div><div class="seat">B2</div><div class="seat">B3</div><div class="seat">B4</div><div class="seat">B5</div>
+    <div class="seat">C1</div><div class="seat">C2</div><div class="seat">C3</div><div class="seat">C4</div><div class="seat">C5</div>
+</div>
+
+<button class="btn" onclick="openPopup()">Book Ticket</button>
+
+</div>
+
+
+<div class="overlay" id="overlay">
+    <div class="popup">
+        <h2>Booking Confirmed 🎟️</h2>
+        <p id="movieText">Movie: -</p>
+        <p id="timeText">Time: -</p>
+        <p><b>Seat:</b> Selected</p>
+
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+let selectedMovie = "";
+let selectedTime = "";
+
+function selectMovie(name){
+    selectedMovie = name;
+    alert("Selected Movie: " + name);
+}
+
+function selectTime(time){
+    selectedTime = time;
+    alert("Selected Time: " + time);
+}
+
+document.querySelectorAll(".seat").forEach(seat=>{
+    seat.addEventListener("click", ()=>{
+        seat.classList.toggle("selected");
+    });
+});
+
+function openPopup(){
+    document.getElementById("movieText").innerText = "Movie: " + selectedMovie;
+    document.getElementById("timeText").innerText = "Time: " + selectedTime;
+
+    document.getElementById("overlay").style.display = "flex";
+}
+
+function closePopup(){
+    document.getElementById("overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>
